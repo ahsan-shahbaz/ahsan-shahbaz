@@ -99,8 +99,8 @@ October 2026 dataset (published 2026-11-11)
 # PageSpeed Insights API + CrUX (bundled script, reads the configured Google API key)
 ".claude/skills/seo/scripts/claude-seo" run pagespeed_check.py URL --json
 
-# Raw PageSpeed Insights API call (replace YOUR_API_KEY with your key)
-curl -H "X-Goog-Api-Key: YOUR_API_KEY" \
+# Raw PageSpeed Insights API call (set PAGESPEED_API_KEY in your environment first)
+curl -H "X-Goog-Api-Key: ${PAGESPEED_API_KEY}" \
   "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=URL"
 
 # Local Lighthouse (guarded bundled wrapper: pins lighthouse@13.5.0 and routes Chromium through url_safety.py + browser_proxy.py)
